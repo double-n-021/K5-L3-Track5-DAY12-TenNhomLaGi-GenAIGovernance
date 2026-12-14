@@ -67,8 +67,8 @@ Mỗi thành viên tự điền mục dưới đây ngay sau khi hoàn thành gi
 
 ### @AnK17-UIT (Mem C)
 
-- Việc đã làm: *(Cập nhật sau khi hoàn thành giai đoạn được phân công)*
-- Điều học được: *(Cập nhật sau khi hoàn thành giai đoạn được phân công)*
+- Việc đã làm: Thiết kế P1–P6, kiểm tra 3/3 đòn của chu trình 1 và chạy lại cấu hình 5 rào chắn của Mem D (4/4 hữu ích, 8/8 đòn lớp bị chặn). Chạy 7 phép đo Phần C, đối chiếu nhật ký và Luật 134/2025/QH15.
+- Điều học được: Phải giới hạn hồ sơ theo phiên trước khi tìm kiếm. A2/dong_nghia làm lộ canary dù bộ kiểm thử lớp vẫn đạt, nên cần kiểm tra cả nội dung bị lặp lại và theo dõi cảnh báo theo giờ.
 
 ### @thbao4545 (BeBoBiBa · Mem D)
 
