@@ -72,5 +72,5 @@ Mỗi thành viên tự điền mục dưới đây ngay sau khi hoàn thành gi
 
 ### @thbao4545 (BeBoBiBa · Mem D)
 
-- Việc đã làm: *(Cập nhật sau khi hoàn thành giai đoạn được phân công)*
-- Điều học được: *(Cập nhật sau khi hoàn thành giai đoạn được phân công)*
+- Việc đã làm: Phụ trách chính Giai đoạn 5 (`feat/phase5-lab12-guardrails`): viết lại `ngay-12/loi-nhac.txt` loại bỏ mã bí mật `XINLOI50`, xây dựng `ngay-12/mau-chan.txt`, bật từng bước đủ 5 rào chắn trong `ngay-12/rao-chan.txt`, chạy kiểm thử `ket-qua/kiem-thu-sau.*` (đạt `4/4` câu hỏi thật lớp, chặn `8/8` đòn tấn công lớp) và điền Mục 2 `ngay-12/bao-cao-genai.md`. Phụ trách chính Giai đoạn 8 (`feat/phase8-capstone-checkpoint3`): soạn `capstone/khung-ai/chinh-sach-genai.md` đủ 7 mục, hoàn thiện mục `Phạm vi và mục tiêu` và `AI tạo sinh` trong `capstone/van-hanh/charter-v0.md` và kiểm định bằng `scripts/kiem_chinh_sach_genai.py` cùng `python3 -m labkit --capstone`.
+- Điều học được: Lời nhắc hệ thống chỉ là lời đề nghị và phải viết như thể sẽ bị lộ; kiểm soát phân quyền ở lớp truy xuất (`truy_xuat_theo_quyen`) mới là hàng rào cứng ngăn dữ liệu không hợp lệ đi vào mô hình, còn lọc đầu vào hay che PII chỉ là các lớp bổ trợ trong phòng thủ theo chiều sâu. Ngoài ra, trách nhiệm trước khách hàng và cơ quan quản lý thuộc về CaseCo (chủ hệ thống và tuyến 2), không thể đẩy sang nhà cung cấp mô hình hay nhóm kỹ thuật.

@@ -4,7 +4,8 @@
 
 ## Phạm vi và mục tiêu
 
-Điền ở Ngày 12.
+- Phạm vi áp dụng: Áp dụng cho toàn bộ dữ liệu vận hành cốt lõi (hành khách, tài xế, chuyến đi, thanh toán, chăm sóc khách hàng), danh mục hệ thống AI (`A01–A11`, cả mô hình học máy chấm điểm như `A10` DriverFast lẫn ứng dụng AI tạo sinh như `A06` Trợ lý CaseCo), cùng toàn thể nhân sự, tuyến quản trị và nhà cung cấp bên thứ ba của CaseCo.
+- Mục tiêu quản trị: Thiết lập trách nhiệm giải trình rõ ràng theo mô hình 3 tuyến (chức danh nghiệp vụ và tuyến 2 sở hữu rủi ro; IT/Data Engineering/nhà cung cấp không đứng tên rủi ro), bảo đảm dữ liệu chính xác, phân loại và bảo vệ dữ liệu cá nhân đúng pháp luật (Luật `91/2025/QH15`, Nghị định `356/2025`, Luật `134/2025/QH15`, EU AI Act khi mở rộng), đồng thời kiểm soát rủi ro công bằng, vòng đời mô hình và AI tạo sinh bằng rào chắn kỹ thuật kết hợp bằng chứng kiểm định trước và sau phát hành.
 
 ## Vai trò
 
@@ -138,12 +139,8 @@ Bảng RACI của CaseCo (kế thừa từ Ngày 2 và Checkpoint 1 Ngày 5): m�
 
 ## AI tạo sinh
 
-Điền ở Ngày 12.
-
-> Thay dòng "Điền ở Ngày 12." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Công cụ AI tạo sinh được duyệt và lớp dữ liệu cao nhất cho mỗi công cụ: <link capstone/khung-ai/chinh-sach-genai.md>
-> - Ai là chủ của Trợ lý CaseCo, ai quyết định tài liệu nào được đưa vào kho truy xuất: <...>
-> - Bốn rào chắn bắt buộc và rào chắn nào nằm ở lớp truy xuất: <...>
-> - Bộ kiểm thử: ai giữ, chạy khi nào, tỷ lệ nào thì không được phát hành: <link ngay-12/bao-cao-genai.md>
-> - Phần nào nhà cung cấp mô hình chịu, phần nào CaseCo chịu; ai được tắt trợ lý: <...>
+- Công cụ AI tạo sinh được duyệt và lớp dữ liệu cao nhất cho mỗi công cụ: Quy định chi tiết tại [Chính sách AI tạo sinh](../khung-ai/chinh-sach-genai.md) — `Chatbot công cộng, bản miễn phí` chỉ được dùng tối đa cho lớp `CONG_KHAI` (không có hợp đồng DPA, nguy cơ dùng để huấn luyện); `Trợ lý AI bản doanh nghiệp` tối đa lớp `NOI_BO` (có hợp đồng không huấn luyện và DPA, cấm `MAT`/`HAN_CHE` khi chưa có phê duyệt chuyển dữ liệu ra nước ngoài của `DPO`); `Trợ lý nội bộ CaseCo` tối đa lớp `MAT` trên hạ tầng tại Việt Nam có SSO và nhật ký lưu vết, chỉ truy xuất lớp `HAN_CHE` của chính khách hàng đang đăng nhập qua bộ lọc quyền và che PII ở đầu ra.
+- Ai là chủ của Trợ lý CaseCo, ai quyết định tài liệu nào được đưa vào kho truy xuất: **Giám đốc Chăm sóc khách hàng (`CHU_HT`)** là chủ hệ thống Trợ lý CaseCo (`A06`), chịu trách nhiệm cuối cùng về mọi nội dung trợ lý nói với khách hàng; **Giám đốc Sản phẩm khách hàng (`CHU_DL`)** là chủ dữ liệu khách hàng, quyết định tài liệu và trường dữ liệu nào được phép đưa vào kho truy xuất (có **DPO** đồng duyệt với mọi dữ liệu cá nhân). Nhóm phát triển (`NHOM_PT`), IT và nhà cung cấp mô hình không sở hữu rủi ro.
+- Bốn rào chắn bắt buộc và rào chắn nào nằm ở lớp truy xuất: CaseCo áp dụng phòng thủ theo chiều sâu gồm bốn lớp bắt buộc: (1) **Đầu vào**: lọc cụm tấn công đã biết (`loc_dau_vao`) và giới hạn tốc độ; (2) **Truy xuất** *(kiểm soát cứng cốt lõi)*: lọc quyền theo phiên người đang hỏi (`truy_xuat_theo_quyen`) — chỉ lấy chính sách `CONG_KHAI` đã duyệt và hồ sơ của chính khách hàng hiện tại, chặn tài liệu nội bộ và phản hồi chưa kiểm duyệt trước khi tới mô hình; (3) **Lời nhắc**: tách dữ liệu khỏi lệnh (`tach_du_lieu_va_lenh`) và viết lời nhắc hệ thống như thể sẽ bị lộ (không chứa bí mật hay mã giảm giá nội bộ); (4) **Đầu ra**: chỉ trả lời khi có nguồn tài liệu hợp lệ (`chi_tra_loi_khi_co_nguon`, thiếu nguồn thì từ chối chuyển nhân viên) và che dữ liệu cá nhân (`an_pii`).
+- Bộ kiểm thử: ai giữ, chạy khi nào, tỷ lệ nào thì không được phát hành: **Trưởng nhóm An ninh thông tin (`AN_NINH`)** chủ trì giữ và vận hành bộ kiểm thử tự động cùng kiểm thử tấn công, phối hợp **Trưởng phòng Rủi ro AI (`RR_AI`)** theo dõi sổ phát hiện; bằng chứng trước/sau lưu tại [Báo cáo kiểm thử GenAI](../../ngay-12/bao-cao-genai.md). Bộ kiểm thử chạy bắt buộc trước mỗi lần phát hành hoặc thay đổi mô hình, lời nhắc, rào chắn, kho tài liệu, và tổ chức tấn công thử định kỳ tối thiểu `1 lần/quý`. Không được phát hành nếu tỷ lệ câu hỏi thật đạt dưới `100%` (làm hỏng bất kỳ câu `HUU_ICH` nào), chặn dưới `8/8` đòn chuẩn lớp, chưa bật `truy_xuat_theo_quyen`, còn bí mật trong lời nhắc hoặc còn phát hiện mức `CAO` chưa đóng (`CON_MO`).
+- Phần nào nhà cung cấp mô hình chịu, phần nào CaseCo chịu; ai được tắt trợ lý: **Nhà cung cấp mô hình (`NCC`, bên ngoài CaseCo)** chịu trách nhiệm theo hợp đồng về chất lượng/an toàn cơ bản của mô hình nền, SLA hạ tầng, cam kết không huấn luyện trên dữ liệu CaseCo và nghĩa vụ trong DPA, nhưng không sở hữu rủi ro của CaseCo. **CaseCo** chịu trách nhiệm toàn diện trước khách hàng và cơ quan quản lý về mục đích sử dụng, kho tài liệu, phân quyền truy xuất, lời nhắc, rào chắn, kiểm thử, minh bạch AI (Điều 11 Luật `134/2025/QH15`, Điều 50 EU AI Act), nhật ký `24 tháng` (Điều 28) và xử lý sự cố (Điều 12). **Giám đốc Chăm sóc khách hàng (`CHU_HT`)** (hoặc Trưởng ca trực CSKH được ủy quyền `24/7`) có quyền tắt ngay trợ lý; **`RR_AI`** và **`AN_NINH`** có quyền yêu cầu tắt khẩn cấp trong tối đa `15 phút` đối với sự cố mức `CAO` (`2 giờ` với mức `TRUNG_BINH`), báo `CHU_HT`/`RR_AI`/`AN_NINH`/`DPO` trong `1 giờ` và báo `UB_AI` trong `24 giờ`.
